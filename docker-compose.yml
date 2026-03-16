@@ -1,0 +1,74 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: invoicing_java_postgres
+    environment:
+      POSTGRES_DB: invoicing_db
+      POSTGRES_USER: invoicing_user
+      POSTGRES_PASSWORD: invoicing_pass
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data_java:/var/lib/postgresql/data
+    networks:
+      - invoicing_java_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U invoicing_user -d invoicing_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: invoicing_java_rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: rabbitmq_user
+      RABBITMQ_DEFAULT_PASS: rabbitmq_pass
+    ports:
+      - "5673:5672"
+      - "15673:15672"
+    volumes:
+      - rabbitmq_data_java:/var/lib/rabbitmq
+    networks:
+      - invoicing_java_network
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    image: maven:3.9-eclipse-temurin-21
+    container_name: invoicing_java_app
+    working_dir: /app
+    volumes:
+      - .:/app
+      - maven_cache:/root/.m2
+    networks:
+      - invoicing_java_network
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/invoicing_db
+      SPRING_DATASOURCE_USERNAME: invoicing_user
+      SPRING_DATASOURCE_PASSWORD: invoicing_pass
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_PORT: 5672
+      SPRING_RABBITMQ_USERNAME: rabbitmq_user
+      SPRING_RABBITMQ_PASSWORD: rabbitmq_pass
+      SPRING_PROFILES_ACTIVE: dev
+    ports:
+      - "8081:8080"
+    command: mvn spring-boot:run
+
+volumes:
+  postgres_data_java:
+  rabbitmq_data_java:
+  maven_cache:
+
+networks:
+  invoicing_java_network:
+    driver: bridge

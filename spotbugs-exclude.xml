@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter>
+    <!-- Exclude EI_EXPOSE_REP and EI_EXPOSE_REP2 for records with defensive copies in compact constructors -->
+    <Match>
+        <Class name="com.invoicing.application.query.viewmodel.InvoiceListViewModel"/>
+        <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
+    </Match>
+    <Match>
+        <Class name="com.invoicing.application.query.viewmodel.InvoiceViewModel"/>
+        <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
+    </Match>
+    <!-- Exclude DM_CONVERT_CASE for Money - currency codes use root locale intentionally -->
+    <Match>
+        <Class name="com.invoicing.domain.shared.valueobject.Money"/>
+        <Bug pattern="DM_CONVERT_CASE"/>
+    </Match>
+    <!-- Exclude CT_CONSTRUCTOR_THROW for Uuid - validation exceptions are necessary -->
+    <Match>
+        <Class name="com.invoicing.domain.shared.valueobject.Uuid"/>
+        <Bug pattern="CT_CONSTRUCTOR_THROW"/>
+    </Match>
+    <!-- Exclude EI_EXPOSE_REP2 for RabbitMQEventBus - Spring beans should not be copied -->
+    <Match>
+        <Class name="com.invoicing.infrastructure.eventbus.RabbitMQEventBus"/>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+    </Match>
+    <!-- Exclude THROWS_METHOD_THROWS_RUNTIMEEXCEPTION for RabbitMQEventBus - intentional -->
+    <Match>
+        <Class name="com.invoicing.infrastructure.eventbus.RabbitMQEventBus"/>
+        <Bug pattern="THROWS_METHOD_THROWS_RUNTIMEEXCEPTION"/>
+    </Match>
+    <!-- Exclude EI_EXPOSE_REP for InvoiceEntity - defensive copies are returned -->
+    <Match>
+        <Class name="com.invoicing.infrastructure.persistence.jpa.entity.InvoiceEntity"/>
+        <Method name="getItems"/>
+        <Bug pattern="EI_EXPOSE_REP"/>
+    </Match>
+    <!-- Exclude EI_EXPOSE_REP2 for InvoiceEntity - defensive copies are created -->
+    <Match>
+        <Class name="com.invoicing.infrastructure.persistence.jpa.entity.InvoiceEntity"/>
+        <Method name="setItems"/>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+    </Match>
+    <!-- Exclude EI_EXPOSE_REP for InvoiceItemEntity - JPA bidirectional relationships require this -->
+    <Match>
+        <Class name="com.invoicing.infrastructure.persistence.jpa.entity.InvoiceItemEntity"/>
+        <Method name="getInvoice"/>
+        <Bug pattern="EI_EXPOSE_REP"/>
+    </Match>
+    <!-- Exclude EI_EXPOSE_REP2 for InvoiceItemEntity - JPA bidirectional relationships require this -->
+    <Match>
+        <Class name="com.invoicing.infrastructure.persistence.jpa.entity.InvoiceItemEntity"/>
+        <Method name="setInvoice"/>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+    </Match>
+</FindBugsFilter>

@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/invoicing_test_db}
+    username: ${SPRING_DATASOURCE_USERNAME:invoicing_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:invoicing_pass}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+  flyway:
+    enabled: true
+
+  rabbitmq:
+    host: localhost
+    port: 5673
+    username: rabbitmq_user
+    password: rabbitmq_pass
+
+logging:
+  level:
+    root: WARN
+    com.invoicing: INFO

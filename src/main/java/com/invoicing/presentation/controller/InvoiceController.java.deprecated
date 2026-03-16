@@ -1,0 +1,25 @@
+package com.invoicing.presentation.controller;
+
+/*
+ * DEPRECATED - This file has been replaced by controller-per-use-case pattern
+ * 
+ * Date: March 4, 2026
+ * 
+ * This monolithic controller has been split into:
+ * - CreateInvoiceController
+ * - GetInvoiceController
+ * - GetInvoiceListController
+ * - AddInvoiceItemController
+ * - UpdateInvoiceItemQuantityController
+ * - RemoveInvoiceItemController
+ * - IssueInvoiceController
+ * 
+ * GlobalExceptionHandler now handles all exceptions.
+ * 
+ * See MIGRATION.md for details.
+ * 
+ * This file is kept for reference only and can be deleted.
+ */
+
+// ORIGINAL CODE BACKUP - DO NOT USE
+// For reference only
